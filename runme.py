@@ -24,12 +24,12 @@ def bird(name, url, mode, test=False, site_count=1):
 
 if __name__ == "__main__":
     Test = False
-    testmouse = "agentur"
-    testmode = "hawk"
+    testmouse = "wg_gesucht"
+    testmode = "falcon"
 
     links = get_file(name="links.json")
 
-    runmode = os.getenv("RUN_MODE", "job")
+    runmode = os.getenv("RUN_MODE", "wohnung")
     print(f"Running in {runmode} mode")
 
     manual = os.getenv("MANUAL", "auto") == "manual"

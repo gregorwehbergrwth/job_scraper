@@ -6,10 +6,11 @@ import re
 import os
 from dotenv import load_dotenv
 
-
-api_key = os.environ.get('TELEGRAM_BOT_TOKEN')
-user_id = os.environ.get('USER_ID')
-
+def get_key():
+    load_dotenv()
+    api_key = os.environ.get('TELEGRAM_BOT_TOKEN')
+    user_id = os.environ.get('USER_ID')
+    return api_key, user_id
 
 def problem(mouse, error, send_message=True):
     problem_dict = get_file("logs/problem_logs.json")
@@ -71,6 +72,7 @@ def configure_texts(new, mouse, mode, link):
 
 
 def message(txt, test=False):
+    api_key, user_id = get_key()
     async def send_message(text):
         bot = Bot(token=api_key)
         try:
